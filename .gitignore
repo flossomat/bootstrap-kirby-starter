@@ -138,3 +138,6 @@ dist
 !/media/index.html
 /site/cache/*
 !/site/cache/index.html
+
+# PHP Composer
+/vendor/
