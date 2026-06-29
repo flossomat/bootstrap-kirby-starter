@@ -9,12 +9,41 @@ Ein Entwicklungstemplate für Kirby CMS mit Bootstrap 5 und Gulp.
 - JavaScript Optimierung
 - Browser-Sync
 - Live Reload
-- Back to Top Button
+- [Back to Top Button](https://github.com/flossomat/kirby-backtotop) Plugin
 
 ## Voraussetzungen
 
-1. PHP 8.1-8.3 (https://www.php.net/downloads)
+1. **PHP 8.2 oder höher** (https://www.php.net/downloads) - **Wichtig:** Kirby 5 benötigt mindestens PHP 8.2
 2. Node.js & npm (https://nodejs.org/)
+
+## ⚠️ Upgrade auf Kirby 5 & Bootstrap 5.3.8
+
+Dieses Template verwendet jetzt:
+- **Kirby CMS 5.4.4** (aktualisiert von 3.x)
+- **Bootstrap 5.3.8** (aktualisiert von 5.3.0)
+
+### Wichtige Hinweise beim Upgrade bestehender Projekte:
+
+**Kirby 5 Breaking Changes:**
+- PHP 8.2+ ist erforderlich
+- Site Controller werden jetzt mit template-spezifischen Controllern zusammengeführt
+- Neue `file.sort` Permission erforderlich
+- Form-Klassen wurden refaktoriert
+- Wenn Sie von Kirby 3.x upgraden, lesen Sie bitte die [offizielle Upgrade-Dokumentation](https://getkirby.com/docs/guide/updates/update-to-v5)
+- Bei Verwendung von Plugins: Prüfen Sie die Kompatibilität mit Kirby 5
+
+**Bootstrap 5.3.8:**
+- Keine Breaking Changes von 5.3.0 zu 5.3.8
+- Enthält Bugfixes und Sicherheitsupdates
+
+### Empfohlener Upgrade-Prozess:
+
+1. **Backup erstellen** aller Dateien und Datenbanken
+2. **Lokal testen** - NIEMALS direkt auf dem Live-Server upgraden
+3. **Dependencies aktualisieren**: `composer update && npm install`
+4. **Cache leeren**: `site/cache/` und `media/` Ordner löschen
+5. **Testen** Sie alle Funktionen gründlich
+6. Erst nach erfolgreichen Tests auf den Live-Server deployen
 
 ## Installation
 
@@ -105,6 +134,24 @@ Der Build-Prozess optimiert:
 - SCSS wird zu CSS kompiliert und minimiert
 - JavaScript wird zusammengefasst und minimiert
 - Sourcemaps werden für Debugging generiert
+
+## Plugins
+
+### Back to Top Button
+
+Das Template enthält das [Kirby BackToTop Plugin](https://github.com/flossomat/kirby-backtotop), das einen modernen "Scroll to Top"-Button bereitstellt.
+
+**Integration:**
+- Wird automatisch durch das Installations-Skript installiert
+- Als Git Submodule in `site/plugins/kirby-backtotop/` verfügbar
+- Repository: https://github.com/flossomat/kirby-backtotop
+
+**Verwendung:**
+```php
+<?php snippet('backtotop') ?>
+```
+
+Das Snippet ist bereits im Footer-Template eingebunden.
 
 ### Deployment
 
