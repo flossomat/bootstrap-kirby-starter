@@ -9,7 +9,7 @@ Ein Entwicklungstemplate für Kirby CMS mit Bootstrap 5 und Gulp.
 - JavaScript Optimierung
 - Browser-Sync
 - Live Reload
-- Back to Top Button
+- [Back to Top Button](https://github.com/flossomat/kirby-backtotop) Plugin
 
 ## Voraussetzungen
 
@@ -134,6 +134,24 @@ Der Build-Prozess optimiert:
 - SCSS wird zu CSS kompiliert und minimiert
 - JavaScript wird zusammengefasst und minimiert
 - Sourcemaps werden für Debugging generiert
+
+## Plugins
+
+### Back to Top Button
+
+Das Template enthält das [Kirby BackToTop Plugin](https://github.com/flossomat/kirby-backtotop), das einen modernen "Scroll to Top"-Button bereitstellt.
+
+**Integration:**
+- Wird automatisch durch das Installations-Skript installiert
+- Als Git Submodule in `site/plugins/kirby-backtotop/` verfügbar
+- Repository: https://github.com/flossomat/kirby-backtotop
+
+**Verwendung:**
+```php
+<?php snippet('backtotop') ?>
+```
+
+Das Snippet ist bereits im Footer-Template eingebunden.
 
 ### Deployment
 
